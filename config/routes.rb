@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   get "home/about" => "homes#about", as: :about
   resource :session, only: [:new, :create]
   delete "users/sign_out", to: "sessions#destroy", as: :destroy_session
-  resources :users, only: [:new, :create, :show, :edit, :update]
+  resources :users, only: [:new, :create, :show, :edit, :update, :index]
   resources :books, only: [:index, :show, :create, :edit, :update, :destroy]
   resources :passwords, param: :token
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

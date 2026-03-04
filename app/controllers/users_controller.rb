@@ -1,7 +1,7 @@
 class UsersController < ApplicationController
   allow_unauthenticated_access only: [:new, :create]
   before_action :set_user, only: [:show, :edit, :update]
-  before_action :authenticate_user!, only: [:edit, :update]
+  before_action :authorize_user!, only: [:edit, :update]
 
   def new
     @user = User.new
@@ -33,10 +33,16 @@ class UsersController < ApplicationController
     end
   end
 
+   def index
+    @user = current_user
+    @book = Book.new
+    @users = User.all
+  end
+
   private
 
   def user_params
-    params.require(:user).permit(:name, :email_address, :password, :password_confirmation)
+    params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :profile_image, :introduction)
   end
 
   def authorize_user!
